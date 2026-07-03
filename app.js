@@ -17,6 +17,11 @@ const PORT = process.env.PORT || 3000;
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
+// Deshabilitar cache de vistas en desarrollo
+if (process.env.NODE_ENV === 'development') {
+  app.set('view cache', false);
+}
+
 // Middlewares de parsing
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));

@@ -2,11 +2,11 @@
     <div class="container">
         <div class="header-content">
             <div class="logo">
-                <h1>🎬 <%= title || 'Sistema de Gestión de Cine - UVM' %></h1>
+                <h1>🎬 <%= (title && typeof title !== 'undefined') ? title : 'Sistema de Gestión de Cine - UVM' %></h1>
                 <p class="subtitle">Backend 2026B - Trabajo 3</p>
             </div>
             <div class="user-info">
-                <% if (user) { %>
+                <% if (typeof user !== 'undefined' && user) { %>
                     <span class="user-badge">
                         <strong><%= user.name %></strong>
                         <span class="role-tag role-<%= user.role %>"><%= user.role %></span>
@@ -27,13 +27,13 @@
 <nav class="nav">
     <div class="container">
         <ul>
-            <li><a href="/" class="<%= active === 'home' ? 'active' : '' '">🏠 Inicio</a></li>
-            <li><a href="/movies/view" class="<%= active === 'movies' ? 'active' : '' '">🎥 Películas</a></li>
-            <li><a href="/rooms/view" class="<%= active === 'rooms' ? 'active' : '' '">🎭 Salas</a></li>
-            <li><a href="/functions" class="<%= active === 'functions' ? 'active' : '' '">📅 Funciones</a></li>
-            <% if (user) { %>
-                <li><a href="/tickets" class="<%= active === 'tickets' ? 'active' : '' '">🎫 Tickets</a></li>
-                <li><a href="/reservations/view" class="<%= active === 'reservations' ? 'active' : '' '">📋 Reservaciones</a></li>
+            <li><a href="/" class="<%= typeof active !== 'undefined' && active === 'home' ? 'active' : '' %>">🏠 Inicio</a></li>
+            <li><a href="/movies/view" class="<%= typeof active !== 'undefined' && active === 'movies' ? 'active' : '' %>">🎥 Películas</a></li>
+            <li><a href="/rooms/view" class="<%= typeof active !== 'undefined' && active === 'rooms' ? 'active' : '' %>">🎭 Salas</a></li>
+            <li><a href="/functions" class="<%= typeof active !== 'undefined' && active === 'functions' ? 'active' : '' %>">📅 Funciones</a></li>
+            <% if (typeof user !== 'undefined' && user) { %>
+                <li><a href="/tickets" class="<%= typeof active !== 'undefined' && active === 'tickets' ? 'active' : '' %>">🎫 Tickets</a></li>
+                <li><a href="/reservations/view" class="<%= typeof active !== 'undefined' && active === 'reservations' ? 'active' : '' %>">📋 Reservaciones</a></li>
             <% } %>
         </ul>
     </div>

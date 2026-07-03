@@ -20,7 +20,8 @@ class AuthController {
   static viewLogin(req, res) {
     res.render('auth/login', {
       title: 'Iniciar Sesión - Sistema de Cine UVM',
-      error: req.flash('error')
+      error: null,
+      success: null
     });
   }
   

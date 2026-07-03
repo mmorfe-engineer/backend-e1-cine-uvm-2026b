@@ -1,17 +1,21 @@
-<%- include('partials/layout', { title: title }) %>
-
-<div class="error-container">
-    <div class="error-card error-403">
-        <h1>403</h1>
-        <h2>Prohibido</h2>
-        <p><%= message || 'No tienes permisos suficientes para acceder a esta página.' %></p>
-        <div class="error-actions">
-            <a href="/" class="btn btn-primary">Volver al Inicio</a>
-            <% if (user) { %>
-                <a href="/auth/profile" class="btn btn-secondary">Ver mi perfil</a>
-            <% } %>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title || '403 - Prohibido' %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="error-container">
+        <div class="error-card error-403">
+            <h1>403</h1>
+            <h2>Prohibido</h2>
+            <p><%= message || 'No tienes permisos suficientes para acceder a esta página.' %></p>
+            <div class="error-actions">
+                <a href="/" class="btn btn-primary">Volver al Inicio</a>
+            </div>
         </div>
     </div>
-</div>
-
-<% include partials/footer %>
+</body>
+</html>
