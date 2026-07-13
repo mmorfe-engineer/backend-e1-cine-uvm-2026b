@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="header">
+    <h1>🍿 <%= title %></h1>
+    <p>Sistema de Gestión de Cine - UVM Backend 2026B</p>
+  </div>
+
+  <div class="nav">
+    <a href="/">🏠 Inicio</a>
+    <a href="/products/view">← Volver a Dulcería</a>
+  </div>
+
+  <div class="container">
+    <div class="section">
+      <h2>✏️ Editar Producto</h2>
+
+      <form action="/products/<%= product.id %>" method="POST">
+        <input type="hidden" name="_method" value="PUT">
+
+        <div class="form-group">
+          <label>Nombre *</label>
+          <input type="text" name="name" required value="<%= product.name %>">
+        </div>
+
+        <div class="form-group">
+          <label>Categoría *</label>
+          <select name="category" required>
+            <option value="snack"  <%= product.category === 'snack'  ? 'selected' : '' %>>Snack</option>
+            <option value="bebida" <%= product.category === 'bebida' ? 'selected' : '' %>>Bebida</option>
+            <option value="combo"  <%= product.category === 'combo'  ? 'selected' : '' %>>Combo</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Precio (USD) *</label>
+          <input type="number" name="price" step="0.01" min="0" required value="<%= product.price %>">
+        </div>
+
+        <div class="form-group">
+          <label>Stock</label>
+          <input type="number" name="stock" min="0" value="<%= product.stock %>">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+        <a href="/products/view" class="btn">Cancelar</a>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>Sistema de Gestión de Cine - UVM 2026B</p>
+  </footer>
+</body>
+</html>
