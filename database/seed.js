@@ -124,7 +124,64 @@ async function seedUsers() {
       console.log(`     Contraseña: ${user.password}`);
       console.log(`     Rol: ${user.role}`);
     });
-    
+
+    // -------------------------------------------------------
+    // Seed de E-Actividad 4.1 — productos de dulcería
+    // -------------------------------------------------------
+    console.log('\n🍿 Sembrando productos de dulcería...');
+    const [existingProducts] = await connection.query('SELECT COUNT(*) as count FROM products');
+    if (existingProducts[0].count === 0) {
+      const products = [
+        { id: 'a1b2c3d4-0001-4000-8000-000000000001', name: 'Palomitas Grandes', category: 'snack',  price: 5.50, stock: 100 },
+        { id: 'a1b2c3d4-0002-4000-8000-000000000002', name: 'Coca-Cola 600ml',   category: 'bebida', price: 3.00, stock: 200 },
+        { id: 'a1b2c3d4-0003-4000-8000-000000000003', name: 'Combo Familiar',    category: 'combo',  price: 12.00, stock: 50 },
+        { id: 'a1b2c3d4-0004-4000-8000-000000000004', name: 'Nachos con Queso',  category: 'snack',  price: 6.00, stock: 80 },
+        { id: 'a1b2c3d4-0005-4000-8000-000000000005', name: 'Agua Mineral',      category: 'bebida', price: 2.00, stock: 300 }
+      ];
+      for (const p of products) {
+        await connection.query(
+          'INSERT INTO products (id, name, category, price, stock) VALUES (?, ?, ?, ?, ?)',
+          [p.id, p.name, p.category, p.price, p.stock]
+        );
+        console.log(`  ✅ Producto: ${p.name} (${p.category}) → $${p.price}`);
+      }
+    } else {
+      console.log('  ⚠️  Ya existen productos. Omitiendo seed de dulcería.');
+    }
+
+    // -------------------------------------------------------
+    // Seed de E-Actividad 4.1 — empleados
+    // -------------------------------------------------------
+    console.log('\n👔 Sembrando empleados...');
+    const [existingEmployees] = await connection.query('SELECT COUNT(*) as count FROM employees');
+    if (existingEmployees[0].count === 0) {
+      const employees = [
+        {
+          id: 'e1e2e3e4-0001-4000-8000-000000000001',
+          user_id: 'f1e2d3c4-0003-4000-8000-000000000003',
+          position: 'Taquillero',
+          assigned_room_id: null,
+          hire_date: '2025-01-15'
+        },
+        {
+          id: 'e1e2e3e4-0002-4000-8000-000000000002',
+          user_id: 'f1e2d3c4-0004-4000-8000-000000000004',
+          position: 'Dulcero',
+          assigned_room_id: null,
+          hire_date: '2025-03-01'
+        }
+      ];
+      for (const e of employees) {
+        await connection.query(
+          'INSERT INTO employees (id, user_id, position, assigned_room_id, hire_date) VALUES (?, ?, ?, ?, ?)',
+          [e.id, e.user_id, e.position, e.assigned_room_id, e.hire_date]
+        );
+        console.log(`  ✅ Empleado: ${e.position} (user: ${e.user_id})`);
+      }
+    } else {
+      console.log('  ⚠️  Ya existen empleados. Omitiendo seed.');
+    }
+
     console.log('\n💡 NOTA: Las contraseñas están hasheadas con bcrypt.');
     console.log('   En producción, usa contraseñas seguras y no las expongas.');
     
