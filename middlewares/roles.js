@@ -81,6 +81,32 @@ const permissions = {
     update: ['admin', 'staff'],
     delete: ['admin', 'staff'],
     cancel: ['admin', 'staff', 'viewer']  // Cancelar propia reservación
+  },
+
+  // Dulcería - E-Actividad 4.1
+  products: {
+    read:    ['admin', 'staff', 'viewer'],
+    readAll: ['admin', 'staff', 'viewer'],
+    create:  ['admin', 'staff'],
+    update:  ['admin', 'staff'],
+    delete:  ['admin']
+  },
+
+  // Órdenes de dulcería - E-Actividad 4.1
+  product_orders: {
+    read:    ['admin', 'staff', 'viewer'],
+    readAll: ['admin', 'staff'],
+    create:  ['admin', 'staff'],
+    delete:  ['admin', 'staff']
+  },
+
+  // Empleados - E-Actividad 4.1 (exclusivo admin)
+  employees: {
+    read:    ['admin'],
+    readAll: ['admin'],
+    create:  ['admin'],
+    update:  ['admin'],
+    delete:  ['admin']
   }
 };
 
