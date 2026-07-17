@@ -3,6 +3,23 @@ const { v4: uuidv4 } = require('uuid');
 const pool = require('../config/db');
 
 class ProductOrder {
+  /**
+   * Crea una orden de dulcería calculando el subtotal en el servidor.
+   *
+   * El precio unitario se lee de la base de datos (columna `products.price`)
+   * en lugar de aceptarlo del cliente, evitando manipulación de precios.
+   * Invariante: subtotal = products.price × quantity (ambos valores del servidor).
+   *
+   * La FK `product_orders.product_id → products.id` usa ON DELETE RESTRICT:
+   * no es posible eliminar un producto que tenga órdenes asociadas.
+   *
+   * @param {Object} params
+   * @param {string} params.reservation_id - UUID de la reservación asociada
+   * @param {string} params.product_id     - UUID del producto (debe estar activo)
+   * @param {number} params.quantity       - Cantidad de unidades (entero > 0)
+   * @returns {Promise<Object>} Orden creada con subtotal calculado
+   * @throws {Error} Si el producto no existe o está inactivo
+   */
   static async create({ reservation_id, product_id, quantity }) {
     const [[product]] = await pool.query(
       'SELECT price FROM products WHERE id = ? AND is_active = 1',
@@ -10,6 +27,7 @@ class ProductOrder {
     );
     if (!product) throw new Error('Producto no encontrado o inactivo');
 
+    // Cálculo de subtotal en servidor: previene manipulación de precio desde el cliente
     const subtotal = parseFloat(product.price) * parseInt(quantity, 10);
     const id = uuidv4();
 

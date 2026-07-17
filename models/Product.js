@@ -42,6 +42,18 @@ class Product {
     return Product.findById(id);
   }
 
+  /**
+   * Elimina lógicamente un producto (soft-delete: is_active = 0).
+   *
+   * Se usa soft-delete en lugar de DELETE físico porque la tabla
+   * `product_orders` tiene ON DELETE RESTRICT sobre `products.id`:
+   * eliminar físicamente un producto con órdenes activas generaría un
+   * error de integridad referencial en MySQL. El soft-delete preserva
+   * la integridad histórica y permite consultar órdenes antiguas.
+   *
+   * @param {string} id - UUID del producto a desactivar
+   * @returns {Promise<boolean>} true si el producto fue desactivado, false si no existía
+   */
   static async delete(id) {
     const [result] = await pool.query(
       'UPDATE products SET is_active = 0 WHERE id = ? AND is_active = 1',

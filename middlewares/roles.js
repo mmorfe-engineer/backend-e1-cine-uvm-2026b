@@ -155,10 +155,24 @@ function checkRole(allowedRoles = []) {
 }
 
 /**
- * Verifica permiso para un recurso y acción específicos
- * @param {string} resource - Recurso (ej: 'movies', 'rooms')
- * @param {string} action - Acción (ej: 'read', 'create', 'delete')
- * @returns {Function} Middleware
+ * Middleware de autorización basado en una matriz de permisos multidimensional.
+ *
+ * Consulta la constante `permissions` con la estructura:
+ *   permissions[resource][action] → string[] de roles permitidos
+ *
+ * Flujo de decisión (cuatro casos de denegación posibles):
+ *   1. req.user ausente  → 401 (autenticación requerida)
+ *   2. `resource` no definido en la matriz → 403 (recurso desconocido; falla segura)
+ *   3. `action` no definida para el recurso → 403 (acción desconocida; falla segura)
+ *   4. req.user.role no está en la lista de roles permitidos → 403
+ *   5. Todos los casos anteriores sin darse → next() (acceso concedido)
+ *
+ * El principio de fallo seguro (casos 2 y 3) garantiza que agregar un nuevo
+ * recurso sin configurar sus permisos resulte en denegación, no en acceso abierto.
+ *
+ * @param {string} resource - Clave del recurso en la matriz (ej: 'products', 'employees')
+ * @param {string} action   - Clave de acción (ej: 'read', 'readAll', 'create', 'delete')
+ * @returns {Function} Middleware Express (req, res, next)
  */
 function checkPermission(resource, action) {
   return (req, res, next) => {
