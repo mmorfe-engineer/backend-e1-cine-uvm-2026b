@@ -87,3 +87,52 @@ CREATE TABLE reservations (
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
   FOREIGN KEY (ticket_id) REFERENCES tickets(id) ON DELETE CASCADE
 );
+
+-- ============================================================
+-- E-ACTIVIDAD 4.1 - NUEVAS ENTIDADES
+-- Autores: Martin Morfe Flores / Martin Alejandro Carballo
+-- ============================================================
+
+-- ============================================================
+-- TABLA PRODUCTS (Dulcería)
+-- ============================================================
+CREATE TABLE products (
+  id VARCHAR(36) NOT NULL PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  category ENUM('snack', 'bebida', 'combo') NOT NULL,
+  price DECIMAL(10,2) NOT NULL CHECK (price >= 0),
+  stock INT NOT NULL DEFAULT 0,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- ============================================================
+-- TABLA PRODUCT_ORDERS (Órdenes de dulcería)
+-- ============================================================
+CREATE TABLE product_orders (
+  id VARCHAR(36) NOT NULL PRIMARY KEY,
+  reservation_id VARCHAR(36) NOT NULL,
+  product_id VARCHAR(36) NOT NULL,
+  quantity INT NOT NULL CHECK (quantity > 0),
+  subtotal DECIMAL(10,2) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (reservation_id) REFERENCES reservations(id) ON DELETE RESTRICT,
+  FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE RESTRICT
+);
+
+-- ============================================================
+-- TABLA EMPLOYEES (Personal del cine)
+-- ============================================================
+CREATE TABLE employees (
+  id VARCHAR(36) NOT NULL PRIMARY KEY,
+  user_id VARCHAR(36) NOT NULL UNIQUE,
+  position VARCHAR(100) NOT NULL,
+  assigned_room_id VARCHAR(36) NULL DEFAULT NULL,
+  hire_date DATE NOT NULL,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (assigned_room_id) REFERENCES rooms(id) ON DELETE SET NULL
+);

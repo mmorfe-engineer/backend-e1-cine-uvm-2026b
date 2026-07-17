@@ -17,7 +17,7 @@ class RoomController {
     try {
       if (!req.body.name || !req.body.capacity) return res.status(400).json({ success:false, error:'name y capacity son requeridos' });
       const data = await Room.create(req.body);
-      if (req.headers['content-type']?.includes('application/json')) return res.status(201).json({ success:true, data });
+      if (!req.accepts('html')) return res.status(201).json({ success:true, data });
       res.redirect('/rooms/view');
     } catch(err) { res.status(500).json({ success:false, error:err.message }); }
   }
@@ -25,7 +25,7 @@ class RoomController {
     try {
       const data = await Room.update(req.params.id, req.body);
       if (!data) return res.status(404).json({ success:false, error:'Sala no encontrada' });
-      if (req.headers['content-type']?.includes('application/json')) return res.status(200).json({ success:true, data });
+      if (!req.accepts('html')) return res.status(200).json({ success:true, data });
       res.redirect('/rooms/view');
     } catch(err) { res.status(500).json({ success:false, error:err.message }); }
   }
@@ -33,7 +33,7 @@ class RoomController {
     try {
       const ok = await Room.delete(req.params.id);
       if (!ok) return res.status(404).json({ success:false, error:'Sala no encontrada' });
-      if (req.headers.accept?.includes('application/json')) return res.status(200).json({ success:true, message:'Sala eliminada' });
+      if (!req.accepts('html')) return res.status(200).json({ success:true, message:'Sala eliminada' });
       res.redirect('/rooms/view');
     } catch(err) { res.status(500).json({ success:false, error:err.message }); }
   }

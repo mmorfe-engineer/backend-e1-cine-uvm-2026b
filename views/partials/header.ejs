@@ -34,6 +34,10 @@
             <% if (typeof user !== 'undefined' && user) { %>
                 <li><a href="/tickets" class="<%= typeof active !== 'undefined' && active === 'tickets' ? 'active' : '' %>">🎫 Tickets</a></li>
                 <li><a href="/reservations/view" class="<%= typeof active !== 'undefined' && active === 'reservations' ? 'active' : '' %>">📋 Reservaciones</a></li>
+                <li><a href="/products/view" class="<%= typeof active !== 'undefined' && active === 'products' ? 'active' : '' %>">🍿 Dulcería</a></li>
+            <% } %>
+            <% if (typeof user !== 'undefined' && user && user.role === 'admin') { %>
+                <li><a href="/employees/view" class="<%= typeof active !== 'undefined' && active === 'employees' ? 'active' : '' %>">👔 Personal</a></li>
             <% } %>
         </ul>
     </div>

@@ -41,32 +41,46 @@ app.get('/', (req, res) => {
   res.render('index', {
     title: 'Sistema de Gestión de Cine - UVM',
     endpoints: [
-      { method: 'GET',    url: '/movies',              desc: 'Listar películas' },
-      { method: 'GET',    url: '/movies/:id',           desc: 'Película por ID' },
-      { method: 'POST',   url: '/movies',              desc: 'Crear película' },
-      { method: 'PUT',    url: '/movies/:id',           desc: 'Actualizar película' },
-      { method: 'DELETE', url: '/movies/:id',           desc: 'Eliminar película' },
-      { method: 'GET',    url: '/rooms',               desc: 'Listar salas' },
-      { method: 'POST',   url: '/rooms',               desc: 'Crear sala' },
-      { method: 'PUT',    url: '/rooms/:id',            desc: 'Actualizar sala' },
-      { method: 'DELETE', url: '/rooms/:id',            desc: 'Eliminar sala' },
-      { method: 'GET',    url: '/functions',            desc: 'Listar funciones' },
-      { method: 'GET',    url: '/functions/last5',      desc: 'Últimas 5 funciones' },
-      { method: 'GET',    url: '/functions/range',      desc: 'Funciones por rango de fecha' },
-      { method: 'POST',   url: '/functions',            desc: 'Crear función' },
-      { method: 'DELETE', url: '/functions/:id/movie',  desc: 'Desvincular película' },
-      { method: 'GET',    url: '/tickets',              desc: 'Listar tickets' },
-      { method: 'POST',   url: '/tickets',              desc: 'Crear ticket' },
-      { method: 'POST',   url: '/tickets/:id/reserve',  desc: 'Reservar ticket' },
-      { method: 'GET',    url: '/reservations',         desc: 'Listar reservaciones' },
-      { method: 'POST',   url: '/reservations',         desc: 'Crear reservación (transacción)' },
-      { method: 'POST',   url: '/reservations/:id/cancel', desc: 'Cancelar reservación (transacción)' },
-      { method: 'GET',    url: '/auth/login',           desc: 'Formulario de login' },
-      { method: 'POST',   url: '/auth/login',           desc: 'Iniciar sesión' },
-      { method: 'GET',    url: '/auth/register',        desc: 'Formulario de registro' },
-      { method: 'POST',   url: '/auth/register',        desc: 'Registrar usuario' },
-      { method: 'POST',   url: '/auth/logout',          desc: 'Cerrar sesión' },
-      { method: 'GET',    url: '/auth/profile',         desc: 'Perfil de usuario' }
+      { method: 'GET',    url: '/movies',                   desc: 'Listar películas' },
+      { method: 'GET',    url: '/movies/:id',               desc: 'Película por ID' },
+      { method: 'POST',   url: '/movies',                   desc: 'Crear película' },
+      { method: 'PUT',    url: '/movies/:id',               desc: 'Actualizar película' },
+      { method: 'DELETE', url: '/movies/:id',               desc: 'Eliminar película' },
+      { method: 'GET',    url: '/rooms',                    desc: 'Listar salas' },
+      { method: 'POST',   url: '/rooms',                    desc: 'Crear sala' },
+      { method: 'PUT',    url: '/rooms/:id',                desc: 'Actualizar sala' },
+      { method: 'DELETE', url: '/rooms/:id',                desc: 'Eliminar sala' },
+      { method: 'GET',    url: '/functions',                desc: 'Listar funciones' },
+      { method: 'GET',    url: '/functions/last5',          desc: 'Últimas 5 funciones' },
+      { method: 'GET',    url: '/functions/range',          desc: 'Funciones por rango de fecha' },
+      { method: 'POST',   url: '/functions',                desc: 'Crear función' },
+      { method: 'DELETE', url: '/functions/:id/movie',      desc: 'Desvincular película' },
+      { method: 'GET',    url: '/tickets',                  desc: 'Listar tickets' },
+      { method: 'POST',   url: '/tickets',                  desc: 'Crear ticket' },
+      { method: 'POST',   url: '/tickets/:id/reserve',      desc: 'Reservar ticket' },
+      { method: 'GET',    url: '/reservations',             desc: 'Listar reservaciones' },
+      { method: 'POST',   url: '/reservations',             desc: 'Crear reservación (transacción)' },
+      { method: 'POST',   url: '/reservations/:id/cancel',  desc: 'Cancelar reservación (transacción)' },
+      { method: 'GET',    url: '/auth/login',               desc: 'Formulario de login' },
+      { method: 'POST',   url: '/auth/login',               desc: 'Iniciar sesión' },
+      { method: 'GET',    url: '/auth/register',            desc: 'Formulario de registro' },
+      { method: 'POST',   url: '/auth/register',            desc: 'Registrar usuario' },
+      { method: 'POST',   url: '/auth/logout',              desc: 'Cerrar sesión' },
+      { method: 'GET',    url: '/auth/profile',             desc: 'Perfil de usuario' },
+      { method: 'GET',    url: '/products',                 desc: 'Listar productos (público)' },
+      { method: 'GET',    url: '/products/:id',             desc: 'Producto por ID (público)' },
+      { method: 'POST',   url: '/products',                 desc: 'Crear producto (admin/staff)' },
+      { method: 'PUT',    url: '/products/:id',             desc: 'Actualizar producto (admin/staff)' },
+      { method: 'DELETE', url: '/products/:id',             desc: 'Eliminar producto (admin)' },
+      { method: 'GET',    url: '/product-orders',           desc: 'Listar órdenes de dulcería (admin/staff/viewer-propio)' },
+      { method: 'GET',    url: '/product-orders/:id',       desc: 'Orden por ID' },
+      { method: 'POST',   url: '/product-orders',           desc: 'Crear orden (admin/staff)' },
+      { method: 'DELETE', url: '/product-orders/:id',       desc: 'Eliminar orden (admin/staff)' },
+      { method: 'GET',    url: '/employees',                desc: 'Listar empleados (admin)' },
+      { method: 'GET',    url: '/employees/:id',            desc: 'Empleado por ID (admin)' },
+      { method: 'POST',   url: '/employees',                desc: 'Crear empleado (admin)' },
+      { method: 'PUT',    url: '/employees/:id',            desc: 'Actualizar empleado (admin)' },
+      { method: 'DELETE', url: '/employees/:id',            desc: 'Desactivar empleado (admin)' }
     ]
   });
 });
@@ -75,11 +89,14 @@ app.get('/', (req, res) => {
 app.use('/auth', require('./routes/auth'));
 
 // Rutas de entidades
-app.use('/movies',       require('./routes/movies'));
-app.use('/rooms',        require('./routes/rooms'));
-app.use('/functions',    require('./routes/functions'));
-app.use('/tickets',      require('./routes/tickets'));
-app.use('/reservations', require('./routes/reservations'));
+app.use('/movies',         require('./routes/movies'));
+app.use('/rooms',          require('./routes/rooms'));
+app.use('/functions',      require('./routes/functions'));
+app.use('/tickets',        require('./routes/tickets'));
+app.use('/reservations',   require('./routes/reservations'));
+app.use('/products',       require('./routes/products'));
+app.use('/product-orders', require('./routes/productOrders'));
+app.use('/employees',      require('./routes/employees'));
 
 // ============================================
 // MANEJO DE ERRORES

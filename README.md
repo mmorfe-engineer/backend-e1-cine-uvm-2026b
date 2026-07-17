@@ -48,6 +48,12 @@
 ✅ **Validación de Datos** - Formularios y API con validación estricta
 ✅ **Variables de Entorno** - Configuración segura con .env
 
+## 🆕 E-Actividad 4.1 — Nuevas Entidades
+
+✅ **Dulcería (`/products`)** - CRUD con lectura pública; escritura para admin/staff; eliminación exclusiva admin
+✅ **Órdenes de dulcería (`/product-orders`)** - Subtotal calculado en servidor; viewer solo ve sus propias órdenes
+✅ **Personal (`/employees`)** - CRUD exclusivo de admin; soft delete; FK a users y rooms
+
 ---
 
 ## 📦 Instalación y Ejecución
@@ -139,6 +145,12 @@ npm run dev   # Desarrollo (con nodemon)
 | **Tickets** | Reservar | ✅ | ✅ | ✅ |
 | **Reservaciones** | Crear/Cancelar (propias) | ✅ | ✅ | ✅ |
 | **Usuarios** | Gestionar | ✅ | ❌ | ❌ |
+| **Dulcería** | Leer (GET) | ✅ | ✅ | ✅ (público) |
+| **Dulcería** | Crear/Editar | ✅ | ✅ | ❌ |
+| **Dulcería** | Eliminar | ✅ | ❌ | ❌ |
+| **Órdenes Dulcería** | Leer | ✅ | ✅ | ✅ (propias) |
+| **Órdenes Dulcería** | Crear/Eliminar | ✅ | ✅ | ❌ |
+| **Empleados** | Todas las operaciones | ✅ | ❌ | ❌ |
 
 ---
 
@@ -152,8 +164,11 @@ backend-e1-cine-uvm-2026b/
 │   └── jwt.js
 ├── controllers/
 │   ├── AuthController.js
+│   ├── EmployeeController.js
 │   ├── FunctionController.js
 │   ├── MovieController.js
+│   ├── ProductController.js
+│   ├── ProductOrderController.js
 │   ├── ReservationController.js
 │   ├── RoomController.js
 │   └── TicketController.js
@@ -161,19 +176,27 @@ backend-e1-cine-uvm-2026b/
 │   ├── auth.js
 │   └── roles.js
 ├── models/
+│   ├── Employee.js
 │   ├── Function.js
 │   ├── Movie.js
+│   ├── Product.js
+│   ├── ProductOrder.js
 │   ├── Reservation.js
 │   ├── Room.js
 │   ├── Ticket.js
 │   └── User.js
 ├── routes/
 │   ├── auth.js
+│   ├── employees.js
 │   ├── functions.js
 │   ├── movies.js
+│   ├── productOrders.js
+│   ├── products.js
 │   ├── reservations.js
 │   ├── rooms.js
 │   └── tickets.js
+├── scripts/
+│   └── test-e-actividad-4.1.sh
 ├── views/
 │   ├── auth/
 │   │   ├── login.ejs
@@ -209,4 +232,43 @@ backend-e1-cine-uvm-2026b/
 
 ---
 
-**Última actualización**: Junio 2026
+### Nuevos endpoints — E-Actividad 4.1
+
+#### Dulcería `/products`
+| Método | Ruta | Auth | Roles |
+|--------|------|------|-------|
+| GET | `/products` | No | Público |
+| GET | `/products/:id` | No | Público |
+| POST | `/products` | Sí | admin, staff |
+| PUT | `/products/:id` | Sí | admin, staff |
+| DELETE | `/products/:id` | Sí | admin |
+| GET | `/products/view` | Sí | admin, staff, viewer |
+
+#### Órdenes de dulcería `/product-orders`
+| Método | Ruta | Auth | Roles |
+|--------|------|------|-------|
+| GET | `/product-orders` | Sí | admin, staff (todas) · viewer (propias) |
+| GET | `/product-orders/:id` | Sí | admin, staff, viewer |
+| POST | `/product-orders` | Sí | admin, staff |
+| DELETE | `/product-orders/:id` | Sí | admin, staff |
+
+> El campo `subtotal` siempre se calcula en el servidor con `price × quantity` del producto; nunca se acepta del cliente.
+
+#### Personal `/employees`
+| Método | Ruta | Auth | Roles |
+|--------|------|------|-------|
+| GET | `/employees` | Sí | admin |
+| GET | `/employees/:id` | Sí | admin |
+| POST | `/employees` | Sí | admin |
+| PUT | `/employees/:id` | Sí | admin |
+| DELETE | `/employees/:id` | Sí | admin (soft delete) |
+| GET | `/employees/view` | Sí | admin |
+
+#### Pruebas mínimas de roles
+```bash
+bash scripts/test-e-actividad-4.1.sh
+```
+
+---
+
+**Última actualización**: Julio 2026
