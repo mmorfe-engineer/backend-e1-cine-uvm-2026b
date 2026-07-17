@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="header">
+    <h1>🛒 <%= title %></h1>
+    <p>Sistema de Gestión de Cine - UVM Backend 2026B</p>
+  </div>
+
+  <div class="nav">
+    <a href="/">🏠 Inicio</a>
+    <a href="/products/view">🍿 Dulcería</a>
+    <% if (user && (user.role === 'admin' || user.role === 'staff')) { %>
+      <a href="/product-orders/view/new">➕ Nueva Orden</a>
+    <% } %>
+  </div>
+
+  <div class="container">
+    <div class="section">
+
+      <% if (user && user.role === 'viewer') { %>
+        <h2>📋 Mis Órdenes de Dulcería</h2>
+        <p style="color: #666; font-size: 0.9em;">Mostrando únicamente tus propias órdenes.</p>
+      <% } else { %>
+        <h2>📋 Todas las Órdenes de Dulcería</h2>
+      <% } %>
+
+      <% if (orders && orders.length > 0) { %>
+      <table>
+        <thead>
+          <tr>
+            <th>ID Orden</th>
+            <th>Producto</th>
+            <th>Categoría</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+            <th>Fecha</th>
+            <% if (user && (user.role === 'admin' || user.role === 'staff')) { %>
+              <th>Acciones</th>
+            <% } %>
+          </tr>
+        </thead>
+        <tbody>
+          <% orders.forEach(o => { %>
+          <tr>
+            <td><%= o.id.substring(0, 8) %>...</td>
+            <td><strong><%= o.product_name %></strong></td>
+            <td><%= o.category %></td>
+            <td><%= o.quantity %></td>
+            <td>$<%= parseFloat(o.subtotal).toFixed(2) %></td>
+            <td><%= o.created_at ? new Date(o.created_at).toLocaleDateString('es-VE') : '—' %></td>
+            <% if (user && (user.role === 'admin' || user.role === 'staff')) { %>
+            <td>
+              <form action="/product-orders/<%= o.id %>" method="POST" style="display: inline;"
+                    onsubmit="return confirm('¿Eliminar esta orden?')">
+                <input type="hidden" name="_method" value="DELETE">
+                <button type="submit" class="btn btn-danger btn-sm">🗑️ Eliminar</button>
+              </form>
+            </td>
+            <% } %>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+      <% } else { %>
+      <div class="card">
+        <p>No hay órdenes de dulcería registradas.
+          <% if (user && (user.role === 'admin' || user.role === 'staff')) { %>
+            <a href="/product-orders/view/new">Crear la primera</a>.
+          <% } %>
+        </p>
+      </div>
+      <% } %>
+
+      <% if (user && (user.role === 'admin' || user.role === 'staff')) { %>
+        <a href="/product-orders/view/new" class="btn btn-primary">➕ Nueva Orden</a>
+      <% } %>
+
+    </div>
+  </div>
+
+  <footer>
+    <p>Sistema de Gestión de Cine - UVM 2026B</p>
+  </footer>
+</body>
+</html>
